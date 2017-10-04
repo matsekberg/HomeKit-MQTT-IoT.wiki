@@ -79,7 +79,7 @@ Here we describe the most common scenarios of messaging between devices.
 
 A device can also act as an Input device and Output device in the same unit, for example a wall switch with integrated relay. When a human switches the wall switch:
 
-- _Input device_ sends `event` -> _Controller_, and then
+- _Input device_ sends _event_ -> _Controller_, and then
   - _Output device_ sends _status_ -> _Controller_ 
 
 #### Status scenarios
