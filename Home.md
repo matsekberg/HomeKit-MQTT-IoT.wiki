@@ -3,6 +3,8 @@
 MQTT-messages are interchanged on MQTT-topics between multiple devices, one of the devices is usually a controller and the other being one of the other device types.
 A MQTT-broker gets all the messages and dispatches them to subscribing devices.
 
+More on the MQTT-protocol can be found here https://mosquitto.org/man/mqtt-7.html
+
 #### Device types
 The devices in the IoT network can be one of these types:
 * _Controller_ - A controller like Home Assistant or node-red.
