@@ -1,5 +1,7 @@
 ## General
 
+This is my documentaion on the philosophy and specification of how I use MQTT in my home automation and Github projects.
+
 MQTT-messages are interchanged on MQTT-topics between multiple devices, one of the devices is usually a controller and the other being one of the other device types.
 A MQTT-broker gets all the messages and dispatches them to subscribing devices.
 
