@@ -23,7 +23,46 @@ Every MQTT-message is published on a topic. A topic is much like a file path and
 
 The differentiation between a _sensor_ and an _event_ can be difficult to make. Try to think of it as a _sensor_ message contains an environmental value such as a temperature, a door status being changed is an _event_ and not a sensor value.
 
+#### Unit id
+Each device except the controller must have an unique identifier. The naming convention is to include some type of hint as to what device it is and append a number or string. Example on unit ids:
+
+* wasw9 - A wall switch device with number 9 added
+* tehu12 - A temp/humidity/rely device with number 12 added
+
+#### Group id
+The group identifier enables for the controller to perform the same action on a number of devices at the same time.
+Since each application of devices has it's unique requirements there is no naming convention.
+It is important to note that all devices grouped together with the same group id are expected to be able to respond to the messages published to the group.
+
+#### Entities
+A MQTT-message is targeted to a device or group of devices by the topic. The last path element of the topic is the entity and specifies the entity of the device. A device can have one or more entities, for example:
+
+- Actuators can have
+  - relay
+  - matrix
+- Input devices can have
+  - switch
+- Sensors can have
+  - temp
+  - humid
+  - light
+  - pressure
+
+## Topic structure
+Before we dive into scenarios, this is the structure of a MQTT-topic:
+
+    <message type> / <unit- or group-identifier> / <entity>
+
+Subscribers can then subscribe to topics like:
+
+* sensor/# - get all sensor values from all _sensor devices_
+* sensor/+/temp - get all temperature sensor values from all _sensor devices_
+* sensor/tehu10/temp - get all temperature sensor values from _sensor device_ with uit id "tehu10"
+* pong/+/status - get all connect/disconnect messages
+* status/+/relay - get all status changes from all relays
+
 ## Scenarios
+Here we describe the most common scenarios of messaging between devices.
 
 #### Controller initiated
 - _Controller_ sends _action_ -> A _Output device_, results in
@@ -46,26 +85,5 @@ A device can also act as an Input device and Output device in the same unit, for
 - _Input/Output/Sensor device_ powers up and sends _pong_(connect) with LWT (disconnect) -> _Controller_ 
 
 
-### Topic structure
 
-<type of topic> / <unit/group identifier> / <entity>
 
-Type of topic:
-* event
-* sensor
-* action
-* status
-* ping
-* pong
-
-Unit identifier
-
-Entity:
-- Actuators like
-  - relay
-  - matrix
-- Input devices like
-  - switch
-- Sensors like
-  - temp
-  - humid
