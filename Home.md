@@ -4,6 +4,7 @@ MQTT-messages are interchanged on MQTT-topics between multiple devices, one of t
 A MQTT-broker gets all the messages and dispatches them to subscribing devices.
 
 More on the MQTT-protocol can be found here https://mosquitto.org/man/mqtt-7.html
+MQTT quality of service https://dzone.com/articles/internet-things-mqtt-quality
 
 #### Device types
 The devices in the IoT network can be one of these types:
@@ -16,12 +17,12 @@ A device can also combine two or more devices types, for axample a wall switch w
 
 #### Message types
 Every MQTT-message is published on a topic. A topic is much like a file path and the first path-element represents the message type. The message types are: 
-* _event_ - An event has occured, like an _input device_ has been operated by a human.
-* _sensor_ - A sensor reading from a _sensor device_, message is sent at time intervals or when the value has changed.
-* _action_ - A message from a _controller_ to an _output device_ to take action, eg flip a relay or switch a lamp.
-* _status_ - A status change on an _output device_ that has executed some action.
-* _ping_ - A request to all subscribing devices to reports its meta data.
-* _pong_ - Sent as a response to a ping or as a result of power on of a device, "connect". LWT is "disconnect"
+* _event_ - An event has occured, like an _input device_ has been operated by a human. QoS = 2.
+* _sensor_ - A sensor reading from a _sensor device_, message is sent at time intervals or when the value has changed. QoS = 0.
+* _action_ - A message from a _controller_ to an _output device_ to take action, eg flip a relay or switch a lamp. QoS = 2.
+* _status_ - A status change on an _output device_ that has executed some action. QoS = 0.
+* _ping_ - A request to all subscribing devices to reports its meta data. QoS = 0.
+* _pong_ - Sent as a response to a ping or as a result of power on of a device, "connect". LWT is "disconnect". QoS = 0.
 
 The differentiation between a _sensor_ and an _event_ can be difficult to make. Try to think of it as a _sensor_ message contains an environmental value such as a temperature, a door status being changed is an _event_ and not a sensor value.
 
