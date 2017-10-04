@@ -39,7 +39,7 @@ A MQTT-message is targeted to a device or group of devices by the topic. The las
 
 - Actuators can have
   - relay
-  - matrix
+  - light
 - Input devices can have
   - switch
 - Sensors can have
@@ -65,9 +65,9 @@ Subscribers can then subscribe to topics like:
 Here we describe the most common scenarios of messaging between devices.
 
 #### Controller initiated
-- _Controller_ sends _action_ -> A _Output device_, results in
+- _Controller_ sends _action_ -> _Output device_, results in
   - _Output device_ sends _status_ -> _Controller_
-- _Controller_ sends _action_ -> A group of _Output devices_
+- _Controller_ sends _action_ -> Group of _Output devices_
   - _Output devices_ sends _status_ -> _Controller_
 
 #### Device initiated
@@ -80,9 +80,10 @@ A device can also act as an Input device and Output device in the same unit, for
   - _Output device_ sends _status_ -> _Controller_ 
 
 #### Status scenarios
-- _Controller_ sends _ping_ -> Every _Input/Output/Sensor device_ results in
+- _Controller_ sends _ping_ -> Every _Input/Output/Sensor device_, results in
   - _Input/Output/Sensor device_ sends _pong_ -> _Controller_ 
-- _Input/Output/Sensor device_ powers up and sends _pong_(connect) with LWT (disconnect) -> _Controller_ 
+- _Input/Output/Sensor device_ powers up and sends _pong_(connect) -> _Controller_ 
+- _Input/Output/Sensor device_ powers down and sends _pong_(disconnect) -> _Controller_ 
 
 
 
