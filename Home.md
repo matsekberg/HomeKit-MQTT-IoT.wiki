@@ -20,10 +20,11 @@ Scenarios:
   - _Output device_ sends _status_ -> _Controller_
 - _Controller_ sends _action_ -> A group of _Output devices_
   - _Output devices_ sends _status_ -> _Controller_
-- _Controller_ sends _ping_ -> Every _Input/Output/Sensor device_ results in
-  - _Input/Output/Sensor device_ sends _pong_ -> _Controller_ 
 - _Sensor device_ sends _sensor_ -> _Controller_ 
 - _Input device_ sends `event` -> _Controller_ 
+- _Controller_ sends _ping_ -> Every _Input/Output/Sensor device_ results in
+  - _Input/Output/Sensor device_ sends _pong_ -> _Controller_ 
+- _Input/Output/Sensor device_ powers up and sends _pong_(connect) with LWT (disconnect) -> _Controller_ 
 
 A device can also act as an Input device and Output device in the same unit, for example a wall switch with integrated relay. When the user switches thw wall switch:
 
