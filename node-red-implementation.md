@@ -15,8 +15,18 @@ Flow:
 
 #### Status flow
 
+?
+
 #### Automation flow
 
+Motivation:
+* One tab/flow for each automation
+* Great overview of automations
+* Easy to maintain
 
+Flow:
+* Inject data from global context
+* Process data and create actions in function nodes
+* Publish actions on MQTT out nodes, Tellstick out nodes or whatever output nodes that are required
+* Update node-red dashboard nodes
 
-#### DB logging flow
