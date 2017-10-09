@@ -80,6 +80,7 @@ statusHumidity: pv7/labb/humid- humidity from the sensor is published on this to
 #### Topics
 
 setOn: pv7/dusch/light/set - a status message is sent on this topic when the user clicks the light button in the  Home app
+
 statusOn: pv7/dusch/light/status - ???
 
 ## Fan
@@ -88,7 +89,7 @@ statusOn: pv7/dusch/light/status - ???
 
 #### homekit2mqtt config
 
-   "LabbFläkt": {
+    "LabbFläkt": {
       "id": "LabbFläkt",
       "name": "Fläkt i Labb",
       "service": "Fan",
@@ -107,6 +108,7 @@ statusOn: pv7/dusch/light/status - ???
 #### Topics
 
 setOn: pv7/labb/fan/set - 
+
 statusOn: pv7/labb/fan/status - 
 
 ## Outlet
