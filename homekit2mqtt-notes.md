@@ -82,6 +82,33 @@ statusHumidity: pv7/labb/humid- humidity from the sensor is published on this to
 setOn: pv7/dusch/light/set - a status message is sent on this topic when the user clicks the light button in the  Home app
 statusOn: pv7/dusch/light/status - ???
 
+## Fan
+
+[HomeKit](https://developer.apple.com/documentation/homekit/hmservicetypefan)
+
+#### homekit2mqtt config
+
+   "LabbFläkt": {
+      "id": "LabbFläkt",
+      "name": "Fläkt i Labb",
+      "service": "Fan",
+      "manufacturer": "Mats Ekberg",
+      "model": "THSW",
+      "topic": {
+        "setOn": "pv7/labb/fan/set",
+        "statusOn": "pv7/labb/fan/status"
+      },
+      "payload": {
+        "onFalse": "off",
+        "onTrue": "on"
+      }
+    }
+
+#### Topics
+
+setOn: pv7/labb/fan/set - 
+statusOn: pv7/labb/fan/status - 
+
 ## Outlet
 
 [HomeKit](https://developer.apple.com/documentation/homekit/hmservicetypeoutlet)
