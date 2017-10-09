@@ -1,7 +1,3 @@
 # Home
 
-MQTT Topics
-
-Node-red
-
-homekit2mqtt
+Look to the right for content pages...
