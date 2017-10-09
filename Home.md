@@ -66,6 +66,11 @@ Subscribers can then subscribe to topics like:
 * pong/+/status - get all connect/disconnect messages
 * status/+/relay - get all status changes from all relays
 
+## Payloads
+
+* off
+* on
+
 ## Scenarios
 Here we describe the most common scenarios of messaging between devices.
 
