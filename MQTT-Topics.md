@@ -18,7 +18,11 @@ The devices in the IoT network can be one of these types:
 A device can also combine two or more devices types, for axample a wall switch with an integrated relay acts as an _Input device_ and an _Output device_.
 
 #### Message types
-Every MQTT-message is published on a topic. A topic is much like a file path and the first path-element represents the message type. The message types and their quality of service are: 
+Every MQTT-message is published on a topic. A topic is much like a file path and the first path-element represents the message type. 
+
+    <message type> / <unit or group id> / <entity>
+
+The message types and their quality of service are: 
 * _event_ - An event has occured, like an _input device_ has been operated by a human. QoS = 2.
 * _sensor_ - A sensor reading from a _sensor device_, message is sent at time intervals or when the value has changed. QoS = 0.
 * _action_ - A message from a _controller_ to an _output device_ to take action, eg flip a relay or switch a lamp. QoS = 2.
@@ -52,6 +56,7 @@ A MQTT-message is targeted to a device or group of devices by the topic. The las
   - humid
   - light
   - pressure
+  - value
 
 ## Topic structure
 Before we dive into scenarios, this is the structure of a MQTT-topic:
@@ -68,8 +73,12 @@ Subscribers can then subscribe to topics like:
 
 ## Payloads
 
-* off
-* on
+Payloads with more than one value or property should be represented as JSON, simple values can be represented just with the value.
+
+* { "temp": 12.2, "humid": 44 }
+* "off"
+* "on"
+* 1
 
 ## Scenarios
 Here we describe the most common scenarios of messaging between devices.
