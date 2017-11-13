@@ -57,6 +57,8 @@ A MQTT-message is targeted to a device or group of devices by the topic. The las
   - light
   - pressure
   - value
+  - electricity/power
+  - electricity/energy
 
 ## Topic structure
 Before we dive into scenarios, this is the structure of a MQTT-topic:
