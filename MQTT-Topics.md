@@ -29,6 +29,8 @@ The message types and their quality of service are:
 * _status_ - A status change on an _output device_ that has executed some action. QoS = 0.
 * _ping_ - A request to all subscribing devices to reports its meta data. QoS = 0.
 * _pong_ - Sent as a response to a ping or as a result of power on of a device, "connect". LWT is "disconnect". QoS = 0.
+* _hkset_ - HomeKit action message.
+* _hkstatus_ - HomeKit status message.
 
 The differentiation between a _sensor_ and an _event_ can be difficult to make. Try to think of it as a _sensor_ message contains an environmental value such as a temperature, a door status being changed is an _event_ and not a sensor value.
 
